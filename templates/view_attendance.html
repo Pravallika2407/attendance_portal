@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Attendance</title>
+</head>
+<body>
+
+<h1>Attendance Records</h1>
+
+{% if records %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Roll Number</th>
+        <th>Status</th>
+    </tr>
+
+    {% for r in records %}
+    <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.roll }}</td>
+        <td>{{ r.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No attendance recorded yet.</p>
+{% endif %}
+
+<br>
+<a href="/mark">Mark Attendance</a> |
+<a href="/">Home</a>
+
+</body>
+</html>
+
+
